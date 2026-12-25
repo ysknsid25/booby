@@ -21,7 +21,7 @@ export type GitHubRepository = {
 // Octokit
 const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN })
 
-// GitHubのリポジトリを取得する
+// Search GitHub for repositories matching the given criteria.
 export const getRepositories = async (
   searchCondition: GitHubRepositorySearch,
 ): Promise<{

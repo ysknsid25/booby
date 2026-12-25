@@ -9,8 +9,8 @@ vi.mock('next/router', () => ({
   }),
 }))
 
-describe('Paginationのテスト', () => {
-  test('Paginationのページ数が6以下の場合にlinkの数がページと同じように表示されているかどうか', () => {
+describe('Pagination', () => {
+  test('shows one link per page for up to six pages', () => {
     const totalCount = 100
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 2
@@ -30,7 +30,7 @@ describe('Paginationのテスト', () => {
     const children = pagination.children
     expect(children[0].textContent).toBe('1')
   })
-  test('Paginationのページ数が7以上の場合に「...」が表示されているかどうか', () => {
+  test('shows an ellipsis for seven or more pages', () => {
     const totalCount = 350
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -50,7 +50,7 @@ describe('Paginationのテスト', () => {
     const children = pagination.children
     expect(children[children.length - 1].textContent).toBe(totalPage.toString())
   })
-  test('Paginationのページ数が7以上の場合にlinkの数が5つ表示されているかどうか', () => {
+  test('shows six links on the first of seven pages', () => {
     const totalCount = 301
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -71,7 +71,7 @@ describe('Paginationのテスト', () => {
     expect(children[0].textContent).toBe('1')
     expect(children[children.length - 1].textContent).toBe(totalPage.toString())
   })
-  test('Paginationのページ数が7以上の場合かつ現在ページが4のときに左右に「...」が表示されているかどうか', () => {
+  test('shows ellipses on both sides of page four of seven', () => {
     const totalCount = 301
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -83,7 +83,7 @@ describe('Paginationのテスト', () => {
     expect(children[1].textContent).toBe('...')
     expect(children[children.length - 2].textContent).toBe('...')
   })
-  test('Paginationのページ数が7以上の場合かつ現在ページが4のときにlinkの数が5つ表示されているかどうか', () => {
+  test('shows seven links on page four of seven', () => {
     const totalCount = 301
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -92,7 +92,7 @@ describe('Paginationのテスト', () => {
     )
     expect(getAllByRole('link')).toHaveLength(7)
   })
-  test('Paginationのページ数が7以上の場合かつ現在ページが最終ページの2ページ前のときに左に「...」が表示されているかどうか', () => {
+  test('shows a leading ellipsis two pages before the last page', () => {
     const totalCount = 301
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -104,7 +104,7 @@ describe('Paginationのテスト', () => {
     expect(children[1].textContent).toBe('...')
     expect(children[children.length - 1].textContent).not.toBe('...')
   })
-  test('Paginationのページ数が7以上の場合かつ現在ページが最終ページの2ページ前のときにlinkの数が5つ表示されているかどうか', () => {
+  test('shows six links two pages before the last page', () => {
     const totalCount = 301
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 7
@@ -113,7 +113,7 @@ describe('Paginationのテスト', () => {
     )
     expect(getAllByRole('link')).toHaveLength(6)
   })
-  test('PaginationのtotalCountが1000を超える場合は1000を超えるアイテムが表示されるページへの遷移をしないようにする', () => {
+  test('limits pagination to the first 1,000 results', () => {
     const totalCount = 2000
     const perPage = 50
     const { getAllByRole, queryByText } = render(
@@ -124,7 +124,7 @@ describe('Paginationのテスト', () => {
     expect(lastLink.textContent).toBe('20')
     expect(queryByText('21')).toBeNull()
   })
-  test('Paginationの現在のページのボタンがアクティブ表記されているか', () => {
+  test('highlights the current page', () => {
     const totalCount = 500
     const perPage = 50
     const { getByText } = render(
@@ -133,7 +133,7 @@ describe('Paginationのテスト', () => {
     const activePageLink = getByText('2')
     expect(activePageLink).toHaveClass('bg-indigo-600')
   })
-  test('Paginationのlinkが遷移するか', () => {
+  test('preserves the language filter in the link to page nine', () => {
     const totalCount = 500
     const perPage = 50
     const totalPage = Math.ceil(totalCount / perPage) // 10

@@ -8,11 +8,11 @@ type Props = {
 }
 
 /**
- * ページ番号を表示するための配列を返す関数です。
+ * Builds the list of page numbers to display.
  *
- * @param {number} currentPage - 現在のアクティブなページ番号です。
- * @param {number} totalPage - 総ページ数です。
- * @returns {Array<string | number>} - 表示するページ番号の配列です。
+ * @param {number} currentPage - The current page number.
+ * @param {number} totalPage - The total number of pages.
+ * @returns {Array<string | number>} - Page numbers and ellipses for skipped ranges.
  */
 function getPageNumbers(currentPage: number, totalPage: number): Array<string | number> {
   const pagesArray: Array<string | number> = []
