@@ -13,39 +13,39 @@ const repository = {
   forksCount: 300,
 }
 
-describe('RepositoryCardのテスト', () => {
-  test('RepositoryCardに画像が表示されているかどうか', () => {
+describe('RepositoryCard', () => {
+  test('displays the repository image', () => {
     const { getByRole } = render(<RepositoryCard repository={repository} />)
     const imgElement = getByRole('img')
     const src = imgElement.getAttribute('src')
     const exp = '/_next/image?url=' + encodeURIComponent(repository.avatorUrl) + '&w=128&q=75'
     expect(src).toBe(exp)
   })
-  test('RepositoryCardにリポジトリ名が表示されているかどうか', () => {
+  test('displays the repository name', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText(repository.repositoryName)).toBeInTheDocument()
   })
-  test('RepositoryCardにリポジトリの説明文が表示されているかどうか', () => {
+  test('displays the repository description', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText(repository.description)).toBeInTheDocument()
   })
-  test('RepositoryCardにスター数が表示されているかどうか', () => {
+  test('displays the star count', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText(repository.stargazersCount)).toBeInTheDocument()
   })
-  test('RepositoryCardにウォッチ数が表示されているかどうか', () => {
+  test('displays the watcher count', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText(repository.watchersCount)).toBeInTheDocument()
   })
-  test('RepositoryCardにフォーク数が表示されているかどうか', () => {
+  test('displays the fork count', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText(repository.forksCount)).toBeInTheDocument()
   })
-  test('RepositoryCardにShowDetailリンクが表示されているかどうか', () => {
+  test('shows the "show detail" link', () => {
     const { getByText } = render(<RepositoryCard repository={repository} />)
     expect(getByText('show detail')).toBeInTheDocument()
   })
-  test('RepositoryCardにShowDetailリンクのhrefが正しく表示されているかどうか', () => {
+  test('points the "show detail" link to the repository URL', () => {
     const { getByRole } = render(<RepositoryCard repository={repository} />)
     const anchorElement = getByRole('link')
     const href = anchorElement.getAttribute('href')

@@ -7,15 +7,15 @@ const options = [
   { label: 'B', value: 'b' },
 ]
 
-describe('SelectBoxのテスト', () => {
-  test('SelectBoxにname属性が設定されているかどうか', () => {
+describe('Select', () => {
+  test('sets the name attribute on the select element', () => {
     const { getByRole } = render(
       <Select name='optionstest' defaultVal={options[0].value} options={options} />,
     )
     const selectElement = getByRole('combobox')
     expect(selectElement).toHaveAttribute('name', 'optionstest')
   })
-  test('defaultValueが正しく設定されていることを確認する', () => {
+  test('selects the default value', () => {
     const defaultVal = 'a'
     const { getByRole } = render(
       <Select name='optionstest' options={options} defaultVal={options[0].value} />,
